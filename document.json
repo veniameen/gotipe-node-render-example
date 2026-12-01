@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "id": "title",
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "text": "Status <review> & café",
+          "marks": []
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "list",
+      "type": "bulletList",
+      "attrs": {},
+      "content": null,
+      "children": [
+        {
+          "id": "item",
+          "type": "listItem",
+          "attrs": {},
+          "children": [],
+          "content": [
+            {
+              "text": "Привет 😀 & <done>",
+              "marks": [
+                {
+                  "type": "bold",
+                  "attrs": {}
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "gotipe-node-render-example",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Render saved GoTipe document JSON as HTML and plain text in Node.js.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "render": "node render-file.mjs",
+    "test": "node proof.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@gotipe/core": "0.1.6"
+  }
+}
