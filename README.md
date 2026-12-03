@@ -6,9 +6,12 @@ rendering functions without mounting an editor or loading a browser framework.
 
 ## Run
 
-Use Node.js 24 and npm. From this directory:
+Use Node.js 24 and npm. If you already have a clone, open its directory and start
+at `npm ci`.
 
 ```sh
+git clone https://github.com/veniameen/gotipe-node-render-example.git
+cd gotipe-node-render-example
 npm ci --ignore-scripts --omit=optional --no-audit --no-fund
 node render-file.mjs document.json
 ```
@@ -42,6 +45,9 @@ may print its own command banner.
 Missing arguments, unreadable files and malformed JSON exit with an error on
 stderr. Parsing JSON does not validate your application's schema or extensions.
 The renderers take a document object, not serialized JSON text.
+
+If a command fails, include the command, the first error and your `node --version`
+output when you [ask for integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
 
 ## Check the renderer contract
 
