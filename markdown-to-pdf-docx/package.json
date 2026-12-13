@@ -1,0 +1,16 @@
+{
+  "name": "gotipe-markdown-to-pdf-docx",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node export.mjs",
+    "proposal": "node export.mjs proposal"
+  },
+  "dependencies": {
+    "@gotipe/core": "0.1.6",
+    "@gotipe/export": "0.1.2",
+    "@gotipe/export-wasm": "0.1.1",
+    "@gotipe/markdown": "0.1.3"
+  }
+}

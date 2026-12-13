@@ -1,10 +1,18 @@
-# Render GoTipe JSON in Node
+# Render documents with GoTipe in Node.js
 
-Read a saved GoTipe document and print its HTML and plain text using
-`@gotipe/core/server`. GoTipe is an editor library; this example uses its headless
-rendering functions without mounting an editor or loading a browser framework.
+Choose the input you already have.
+
+| Input | Output | Start here |
+| --- | --- | --- |
+| Saved GoTipe JSON | HTML and plain text | [Run the file renderer](#run) |
+| Markdown with a table and a logo | PDF and editable Word document (DOCX) | [Run the export](#convert-markdown-to-pdf-and-docx) or [try it in your browser](https://gotipe.com/docs/conversion/overview/?utm_source=github&utm_medium=referral&utm_campaign=node_markdown_export#try-the-proposal-in-your-browser) |
+
+Each example has its own lockfile. Only the Markdown example installs the WebAssembly exporter.
 
 ## Run
+
+Read a saved GoTipe document and print its HTML and plain text with
+`@gotipe/core/server`. The renderer runs without an editor UI or browser framework.
 
 Use Node.js 24 and npm. If you already have a clone, open its directory and start
 at `npm ci`.
@@ -74,13 +82,43 @@ This small fixture does not test custom renderers, database integration, a UI,
 all document types or a general HTML sanitizer. It renders GoTipe JSON; it does
 not import HTML or preserve the original bytes of a Markdown source file.
 
+## Convert Markdown to PDF and DOCX
+
+A client wants a PDF to circulate and a Word file to revise. The [proposal](markdown-to-pdf-docx/proposal.md)
+has three prices. Change one in the source and check both copies.
+
+Use Node.js 24 and npm. From the root of this clone, run the commands below.
+You can skip the JSON example entirely.
+
+```sh
+cd markdown-to-pdf-docx
+npm ci --ignore-scripts --no-audit --no-fund
+npm run proposal
+```
+
+Open `proposal.pdf` and `proposal.docx` in the new `review-*` directory. In
+`proposal.md`, change **EUR 240** to **EUR 250** and run `npm run proposal` again.
+The first row should change in both new files. The other fees should still read
+EUR 120 and EUR 90. The original pair stays in its own directory.
+
+[render.mjs](markdown-to-pdf-docx/render.mjs) parses the Markdown once. Both
+exporters read the same document. The image callback accepts only the bundled
+logo path. The Word table has editable cells without visible borders. Its list
+numbers are plain text. Keep the Markdown file for text processing.
+
+For a note without an image, run `npm start` in the same folder.
+[See the sample files and failure check](markdown-to-pdf-docx/README.md).
+[Report what happened](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml)
+using the Node.js option. Reports are public. Leave out client data, private paths and credentials.
+
 ## Source and license
 
 - [Server conversion guide](https://gotipe.com/docs/conversion/server/)
 - [Core package source](https://github.com/veniameen/gotipe/tree/main/packages/core)
 - [GoTipe license boundaries](https://gotipe.com/docs/resources/licensing/)
 
-This example, `@gotipe/core` and `@gotipe/markdown` are MIT-licensed. GoTipe's
+The example code, `@gotipe/core`, `@gotipe/markdown`, `@gotipe/export` and
+`@gotipe/export-wasm` are MIT-licensed. The logo identifies GoTipe. GoTipe's
 separate ready-made editor UI and themes use commercial licenses and are not
 included here. See [LICENSE](LICENSE).
 
