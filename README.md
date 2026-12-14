@@ -12,17 +12,28 @@ Choose the input you already have.
 The renderer and table edit share the root lockfile. Only the PDF and DOCX
 example installs the WebAssembly exporter.
 
+## Get the project
+
+Use Node.js 24 and npm. [Download the full ZIP](https://github.com/veniameen/gotipe-node-render-example/archive/refs/heads/main.zip)
+and open the extracted folder, or choose **Use this template → Create a new repository**
+on GitHub and clone your copy. With Git you can also run
+
+```sh
+git clone https://github.com/veniameen/gotipe-node-render-example.git
+cd gotipe-node-render-example
+```
+
+The root folder contains `render-file.mjs`. Start there for JSON and table edits.
+For PDF and Word, you can also [download just the exporter](#export-your-own-markdown-file).
+
 ## Run
 
 Read a saved GoTipe document and print its HTML and plain text with
 `@gotipe/core/server`. The renderer runs without an editor UI or browser framework.
 
-Use Node.js 24 and npm. If you already have a clone, open its directory and start
-at `npm ci`.
+Run these commands in the [project root](#get-the-project).
 
 ```sh
-git clone https://github.com/veniameen/gotipe-node-render-example.git
-cd gotipe-node-render-example
 npm ci --ignore-scripts --omit=optional --no-audit --no-fund
 node render-file.mjs document.json
 ```
@@ -91,8 +102,8 @@ not import HTML or preserve the original bytes of a Markdown source file.
 
 The day and night plans are in separate tables with a blank line between them.
 Change the night price and check whether anything else moves.
-[Watch the 12-second replay](media/second-table.mp4) or run this in the repository
-root with Node.js 24.
+[Watch the 12-second replay](media/second-table.mp4) or [get the project](#get-the-project)
+and run these commands from its root folder.
 
 ```sh
 npm ci --ignore-scripts --omit=optional --no-audit --no-fund
@@ -132,13 +143,10 @@ The React app in the recording adds [PDF and Word buttons](https://gotipe.com/do
 above the table. To check the same prices with this Node.js project, edit the
 Markdown file and run the command below.
 
-Use Node.js 24, npm and Git. Start in an empty directory. If you already cloned
-the project, start at `cd markdown-to-pdf-docx` from the repository root.
-This folder has its own dependencies. You can skip the JSON example.
+Start in the [project root](#get-the-project). The exporter has its own
+dependencies. You can skip the JSON example.
 
 ```sh
-git clone https://github.com/veniameen/gotipe-node-render-example.git
-cd gotipe-node-render-example
 cd markdown-to-pdf-docx
 npm ci --ignore-scripts --no-audit --no-fund
 npm run proposal
@@ -160,19 +168,37 @@ and omit client data, paths and credentials.
 
 ### Export your own Markdown file
 
-With the dependencies installed, stay in `markdown-to-pdf-docx`. You can skip
-`npm run proposal`. For a UTF-8 note without images, put `My note.md` beside
-the cloned repository. From this subdirectory, go up two levels to read it.
+Use Node.js 24 and npm. Start with a UTF-8 note without images.
+
+**Exporter only.** [Download the ZIP](https://gotipe.com/examples/gotipe-markdown-export.zip)
+([SHA-256](https://gotipe.com/examples/gotipe-markdown-export.zip.sha256)) and extract it.
+Put `My note.md` beside the extracted `markdown-to-pdf-docx` folder. Open a
+terminal where you can see both the file and that folder.
 
 ```sh
+cd markdown-to-pdf-docx
+npm ci --ignore-scripts --no-audit --no-fund
+npm start -- --input "../My note.md"
+```
+
+**Full project.** Put `My note.md` beside the [repository folder](#get-the-project).
+Start in the repository root. The note is now two levels above the exporter.
+
+```sh
+cd markdown-to-pdf-docx
+npm ci --ignore-scripts --no-audit --no-fund
 npm start -- --input "../../My note.md"
 ```
+
+If you just ran the proposal, stay in `markdown-to-pdf-docx` and run only
+the last line for your layout. You can use an absolute file path in quotes
+instead.
 
 Check a line from your note in `document.pdf` and `document.docx` in the new
 `review-*` directory. Each run reads the file locally and leaves it untouched.
 Keep private files outside your clone.
 
-For a note without an image, run `npm start` in the same folder.
+To try the bundled `note.md`, run `npm start` in the same folder.
 [Try the Draft B2 edit](markdown-to-pdf-docx/README.md) and
 [report the note result](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Node%20Markdown%20export).
 Use only the sample text.
