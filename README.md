@@ -5,6 +5,7 @@ Choose the input you already have.
 | Input | Output | Start here |
 | --- | --- | --- |
 | Saved GoTipe JSON | HTML and plain text | [Run the file renderer](#run) |
+| Your own Markdown file | PDF and editable Word document (DOCX) | [Export a local file](#export-your-own-markdown-file) |
 | Markdown with a table and a logo | PDF and editable Word document (DOCX) | [Run the export](#convert-markdown-to-pdf-and-docx) or [try it in your browser](https://gotipe.com/docs/conversion/overview/?utm_source=github&utm_medium=referral&utm_campaign=node_markdown_export#try-the-proposal-in-your-browser) |
 
 Each example has its own lockfile. Only the Markdown example installs the WebAssembly exporter.
@@ -114,6 +115,19 @@ numbers are plain text. Keep the Markdown file for text processing.
 [Report the proposal result](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Node%20proposal%20export).
 Did the site visit change in both files? Reports are public. Use the sample amounts
 and omit client data, paths and credentials.
+
+### Export your own Markdown file
+
+After the installation above, stay in `markdown-to-pdf-docx`. Replace the path
+with that of a local UTF-8 note without images. You can skip `npm run proposal`.
+
+```sh
+npm start -- --input "../My note.md"
+```
+
+Check a line from your note in `document.pdf` and `document.docx` in the new
+`review-*` directory. Each run reads the file locally and leaves it untouched.
+Keep private files outside your clone.
 
 For a note without an image, run `npm start` in the same folder.
 [Try the Draft B2 edit](markdown-to-pdf-docx/README.md) and

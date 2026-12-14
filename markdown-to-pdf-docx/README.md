@@ -13,6 +13,20 @@ Open the new `review-*` directory. Compare `note.pdf` and `note.docx`. Both shou
 
 The script parses the example once and uses the same headless document for both calls. The PDF has a fixed layout. A word processor can reflow the DOCX. Neither output preserves the original Markdown bytes. Keep the source if its formatting matters.
 
+## Export your own Markdown file
+
+From `markdown-to-pdf-docx`, point the script at a UTF-8 file. For example, if
+`My note.md` is one directory above this one, run
+
+```sh
+npm start -- --input "../My note.md"
+```
+
+Open `document.pdf` and `document.docx` in the new `review-*` directory. Find
+a line from your note in both. The script reads the source locally and leaves
+it untouched. Start with a text note. This command has no image resolver for
+file paths or remote URLs. The proposal below uses its own bundled logo.
+
 ## Try a table and a local image
 
 Open the [sample PDF](https://gotipe.com/examples/markdown-proposal/proposal.pdf) and [Word document](https://gotipe.com/examples/markdown-proposal/proposal.docx). In `proposal.md`, change the site visit from EUR 240 to EUR 250. Run the following command from the same folder.
