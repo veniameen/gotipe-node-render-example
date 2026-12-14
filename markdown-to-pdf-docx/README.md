@@ -9,7 +9,7 @@ npm start
 
 Open the new `review-*` directory. Compare `note.pdf` and `note.docx`. Both should have the heading “Where did my edit go?”, a three-step list and the words **Draft A1** and **Draft B2**. Change **Draft B2** to **Draft B3** in `note.md` and run `npm start` again. Find **Draft B3** in the second list item of both new files. The first pair should still say **Draft B2**.
 
-[Share the result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml). Include your Node.js version and what happened in each file. If a command failed, say which one. Reports are public. Keep personal notes, file paths and credentials out.
+[Share the note export result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Node%20Markdown%20export). Include your Node.js version and what happened in each file. If a command failed, say which one. Reports are public. Keep personal notes, file paths and credentials out.
 
 The script parses the example once and uses the same headless document for both calls. The PDF has a fixed layout. A word processor can reflow the DOCX. Neither output preserves the original Markdown bytes. Keep the source if its formatting matters.
 
@@ -24,6 +24,8 @@ npm run proposal
 Look for EUR 250 in the first item of the table in both new files. The other fees should still be EUR 120 and EUR 90. The PDF has grid lines. The DOCX has editable table cells without borders.
 
 The logo sits on its own line. Both exporters ask `resolveImage` for `./gotipe-logo-64.webp`. The callback reads only the bundled logo, even if a different file exists next to it. Try changing the link to `./missing.webp`. The script should stop before writing a pair. It never uses the supplied path to open a file or fetch a URL. Inline data images are handled separately by the exporters.
+
+[Share the proposal export result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Node%20proposal%20export). Did the new fee reach both files? Reports are public. Use the sample amounts and leave out your own documents, paths and credentials.
 
 ## Packages and rights
 

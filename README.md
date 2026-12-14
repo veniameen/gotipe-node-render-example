@@ -54,8 +54,10 @@ Missing arguments, unreadable files and malformed JSON exit with an error on
 stderr. Parsing JSON does not validate your application's schema or extensions.
 The renderers take a document object, not serialized JSON text.
 
-If a command fails, include the command, the first error and your `node --version`
-output when you [ask for integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+[Report the JSON rendering result](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Node%20JSON%20renderer)
+or [ask for integration help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml).
+Use the sample file. If a command failed, include the step, the first error and your
+`node --version` output. Reports are public. Omit private paths, documents and credentials.
 
 ## Check the renderer contract
 
@@ -87,10 +89,13 @@ not import HTML or preserve the original bytes of a Markdown source file.
 A client wants a PDF to circulate and a Word file to revise. The [proposal](markdown-to-pdf-docx/proposal.md)
 has three prices. Change one in the source and check both copies.
 
-Use Node.js 24 and npm. From the root of this clone, run the commands below.
-You can skip the JSON example entirely.
+Use Node.js 24, npm and Git. Start in an empty directory. If you already cloned
+the project, start at `cd markdown-to-pdf-docx` from the repository root.
+This folder has its own dependencies. You can skip the JSON example.
 
 ```sh
+git clone https://github.com/veniameen/gotipe-node-render-example.git
+cd gotipe-node-render-example
 cd markdown-to-pdf-docx
 npm ci --ignore-scripts --no-audit --no-fund
 npm run proposal
@@ -106,10 +111,14 @@ exporters read the same document. The image callback accepts only the bundled
 logo path. The Word table has editable cells without visible borders. Its list
 numbers are plain text. Keep the Markdown file for text processing.
 
+[Report the proposal result](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Node%20proposal%20export).
+Did the site visit change in both files? Reports are public. Use the sample amounts
+and omit client data, paths and credentials.
+
 For a note without an image, run `npm start` in the same folder.
-[See the sample files and failure check](markdown-to-pdf-docx/README.md).
-[Report what happened](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml)
-using the Node.js option. Reports are public. Leave out client data, private paths and credentials.
+[Try the Draft B2 edit](markdown-to-pdf-docx/README.md) and
+[report the note result](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Node%20Markdown%20export).
+Use only the sample text.
 
 ## Source and license
 
