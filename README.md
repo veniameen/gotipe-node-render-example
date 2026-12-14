@@ -5,10 +5,12 @@ Choose the input you already have.
 | Input | Output | Start here |
 | --- | --- | --- |
 | Saved GoTipe JSON | HTML and plain text | [Run the file renderer](#run) |
+| Two Markdown tables | A one-byte price change and five reopen checks | [Try the table edit](#edit-the-second-markdown-table) or [watch the 12-second replay](media/second-table.mp4) |
 | Your own Markdown file | PDF and editable Word document (DOCX) | [Export a local file](#export-your-own-markdown-file) |
 | Markdown with a table and a logo | PDF and editable Word document (DOCX) | [Run the export](#convert-markdown-to-pdf-and-docx) or [try it in your browser](https://gotipe.com/docs/conversion/overview/?utm_source=github&utm_medium=referral&utm_campaign=node_markdown_export#try-the-proposal-in-your-browser) |
 
-Each example has its own lockfile. Only the Markdown example installs the WebAssembly exporter.
+The renderer and table edit share the root lockfile. Only the PDF and DOCX
+example installs the WebAssembly exporter.
 
 ## Run
 
@@ -84,6 +86,41 @@ missing argument each exited with code 1 and empty stdout.
 This small fixture does not test custom renderers, database integration, a UI,
 all document types or a general HTML sanitizer. It renders GoTipe JSON; it does
 not import HTML or preserve the original bytes of a Markdown source file.
+
+## Edit the second Markdown table
+
+The day and night plans are in separate tables with a blank line between them.
+Change the night price and check whether anything else moves.
+[Watch the 12-second replay](media/second-table.mp4) or run this in the repository
+root with Node.js 24.
+
+```sh
+npm ci --ignore-scripts --omit=optional --no-audit --no-fund
+npm run table
+```
+
+Look for this diff followed by five identical SHA-256 digests.
+
+```diff
+- | Night | 53 |
++ | Night | 59 |
+```
+
+[The script](second-table.mjs) edits a cell with a headless transaction and
+serializes with the original snapshot. It compares every byte, including the
+blank line. Each pass parses the previous result, checks for two tables and
+serializes again. The entire check runs in memory.
+
+The one-byte result applies to this fixture with spaces around the separator
+cells. A compact separator can gain spaces in the edited table.
+[See the retry and conflict example](https://gotipe.com/docs/conversion/markdown/?utm_source=github&utm_medium=referral&utm_campaign=node_second_table#edit-a-markdown-table-cell-and-check-the-diff)
+for a different input.
+
+[Report your table result](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Node%20second%20Markdown%20table).
+If a check fails, include the first failing step and Node.js version. Use only
+the sample data. Reports are public.
+
+The replay is an AI-assisted visualization of a verified run. Its timing is illustrative.
 
 ## Convert Markdown to PDF and DOCX
 

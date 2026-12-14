@@ -7,12 +7,14 @@
   "license": "MIT",
   "scripts": {
     "render": "node render-file.mjs",
-    "test": "node proof.mjs"
+    "test": "node proof.mjs",
+    "table": "node second-table.mjs"
   },
   "engines": {
     "node": ">=24"
   },
   "dependencies": {
-    "@gotipe/core": "0.1.6"
+    "@gotipe/core": "0.1.6",
+    "@gotipe/markdown": "0.1.3"
   }
 }
