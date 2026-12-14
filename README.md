@@ -127,6 +127,11 @@ The replay is an AI-assisted visualization of a verified run. Its timing is illu
 A client wants a PDF to circulate and a Word file to revise. The [proposal](markdown-to-pdf-docx/proposal.md)
 has three prices. Change one in the source and check both copies.
 
+[Watch the 14-second editor demo](https://gotipe.com/examples/editor-export.mp4).
+The React app in the recording adds [PDF and Word buttons](https://gotipe.com/docs/conversion/overview/#export-pdf-and-docx-from-a-react-editor)
+above the table. To check the same prices with this Node.js project, edit the
+Markdown file and run the command below.
+
 Use Node.js 24, npm and Git. Start in an empty directory. If you already cloned
 the project, start at `cd markdown-to-pdf-docx` from the repository root.
 This folder has its own dependencies. You can skip the JSON example.
