@@ -118,11 +118,12 @@ and omit client data, paths and credentials.
 
 ### Export your own Markdown file
 
-After the installation above, stay in `markdown-to-pdf-docx`. Replace the path
-with that of a local UTF-8 note without images. You can skip `npm run proposal`.
+With the dependencies installed, stay in `markdown-to-pdf-docx`. You can skip
+`npm run proposal`. For a UTF-8 note without images, put `My note.md` beside
+the cloned repository. From this subdirectory, go up two levels to read it.
 
 ```sh
-npm start -- --input "../My note.md"
+npm start -- --input "../../My note.md"
 ```
 
 Check a line from your note in `document.pdf` and `document.docx` in the new
