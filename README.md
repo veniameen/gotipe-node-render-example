@@ -6,6 +6,7 @@ Choose the input you already have.
 | --- | --- | --- |
 | Saved GoTipe JSON | HTML and plain text | [Run the file renderer](#run) |
 | Two Markdown tables | A one-byte price change and five reopen checks | [Try the table edit](#edit-the-second-markdown-table) or [watch the 12-second replay](media/second-table.mp4) |
+| Long code in Markdown | A PDF with one code block across two pages | [Open the PDF](media/long-code.pdf) or [check the page break](#long-code-blocks-in-markdown-to-pdf-export) |
 | Your own Markdown file | PDF and editable Word document (DOCX) | [Export a local file](#export-your-own-markdown-file) |
 | Markdown with a table and a logo | PDF and editable Word document (DOCX) | [Run the export](#convert-markdown-to-pdf-and-docx) or [try it in your browser](https://gotipe.com/docs/conversion/overview/?utm_source=github&utm_medium=referral&utm_campaign=node_markdown_export#try-the-proposal-in-your-browser) |
 
@@ -202,6 +203,55 @@ To try the bundled `note.md`, run `npm start` in the same folder.
 [Try the Draft B2 edit](markdown-to-pdf-docx/README.md) and
 [report the note result](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Node%20Markdown%20export).
 Use only the sample text.
+
+## Long code blocks in Markdown to PDF export
+
+If your Markdown editor cuts off code blocks in a PDF, try this file in both exporters.
+Open the [two-page PDF](media/long-code.pdf) beside the [Markdown source](long-code.md).
+Look for two things.
+
+- **Right edge.** One JavaScript string starts with `BEGIN`, contains the numbers
+  001 through 064 and ends in `FINISH`. Those 203 characters occupy four printed
+  lines. The last one ends with `062063064FINISH";`.
+- **Page break.** Page one ends with `row-27`. Page two starts with `row-28`.
+  Follow the numbers down to `row-52`, then look for the line below the code block.
+
+To generate your own copy, start in the [full project](#get-the-project).
+The smaller exporter ZIP doesn't include this test file.
+
+```sh
+cd markdown-to-pdf-docx
+npm ci --ignore-scripts --no-audit --no-fund
+npm start -- --input ../long-code.md
+```
+
+Open `document.pdf` in the new `review-*` folder. This example uses Letter paper,
+one-inch margins and a 12-point body font. Changing the
+[PDF options](https://gotipe.com/docs/conversion/pdf/) can move the page break.
+
+### Check the extracted text
+
+If you have Poppler's `pdftotext`, stay in `markdown-to-pdf-docx` and run
+
+```sh
+node ../check-code.mjs ../media/long-code.pdf
+```
+
+To check your export, replace `../media/long-code.pdf` with the path printed
+by the exporter followed by `document.pdf`, for example `review-Ab1234/document.pdf`.
+The [check](check-code.mjs) compares the text in order, ignoring whitespace that
+may change with wrapping. It verifies that the string wraps and reports which rows meet.
+Also look at the right edge in a PDF viewer. A viewer can extract text that it
+doesn't draw.
+
+One reader difference matters if you index PDFs. On this file, Poppler and macOS
+PDFKit returned the expected characters after ignoring whitespace. Python's
+`pypdf` 6.16.2 inserted NUL characters with `extract_text()`. For a code search
+index, keep the Markdown source.
+
+[Report a missing character or row](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Node%20PDF%20code%20block).
+Include the PDF viewer, the last characters you see and the two row numbers.
+Please use the sample file and keep private code out of the report.
 
 ## Source and license
 
