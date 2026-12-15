@@ -1,0 +1,57 @@
+name: Markdown to PDF and DOCX
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - handout.md
+      - .github/workflows/handout.yml
+      - markdown-to-pdf-docx/export.mjs
+      - markdown-to-pdf-docx/render.mjs
+      - markdown-to-pdf-docx/package.json
+      - markdown-to-pdf-docx/package-lock.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.12.0'
+          package-manager-cache: false
+      - name: Install the exporter
+        working-directory: markdown-to-pdf-docx
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Export the handout
+        id: render
+        shell: bash
+        run: |
+          output=$(mktemp -d "$RUNNER_TEMP/handout.XXXXXXXX")
+          cd "$output"
+          node "$GITHUB_WORKSPACE/markdown-to-pdf-docx/export.mjs" --input "$GITHUB_WORKSPACE/handout.md"
+          mv review-*/document.pdf handout.pdf
+          mv review-*/document.docx handout.docx
+          test "$(head -c 5 handout.pdf)" = '%PDF-'
+          unzip -tq handout.docx
+          unzip -Z1 handout.docx | grep -Fx 'word/document.xml'
+          echo "directory=$output" >> "$GITHUB_OUTPUT"
+      - name: Upload the PDF
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ steps.render.outputs.directory }}/handout.pdf
+          archive: false
+          if-no-files-found: error
+      - name: Upload the Word document
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ steps.render.outputs.directory }}/handout.docx
+          archive: false
+          if-no-files-found: error

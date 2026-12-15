@@ -6,6 +6,7 @@ Choose the input you already have.
 | --- | --- | --- |
 | Saved GoTipe JSON | HTML and plain text | [Run the file renderer](#run) |
 | Two Markdown tables | A one-byte price change and five reopen checks | [Try the table edit](#edit-the-second-markdown-table) or [watch the 12-second replay](media/second-table.mp4) |
+| A Markdown handout in GitHub Actions | One PDF and one editable Word file per run | [Try the workflow](#export-markdown-to-pdf-and-docx-with-github-actions) or open the [PDF](media/handout.pdf) and [DOCX](media/handout.docx) |
 | Long code in Markdown | A PDF with one code block across two pages | [Open the PDF](media/long-code.pdf) or [check the page break](#long-code-blocks-in-markdown-to-pdf-export) |
 | Your own Markdown file | PDF and editable Word document (DOCX) | [Export a local file](#export-your-own-markdown-file) |
 | Markdown with a table and a logo | PDF and editable Word document (DOCX) | [Run the export](#convert-markdown-to-pdf-and-docx) or [try it in your browser](https://gotipe.com/docs/conversion/overview/?utm_source=github&utm_medium=referral&utm_campaign=node_markdown_export#try-the-proposal-in-your-browser) |
@@ -133,6 +134,34 @@ If a check fails, include the first failing step and Node.js version. Use only
 the sample data. Reports are public.
 
 The replay is an AI-assisted visualization of a verified run. Its timing is illustrative.
+
+## Export Markdown to PDF and DOCX with GitHub Actions
+
+A teacher needs a PDF to print and a Word file for a colleague to adapt.
+Compare [the Markdown source](handout.md) with the [sample PDF](media/handout.pdf)
+and [sample DOCX](media/handout.docx). In both copies, the last column should
+show **6 cm** on the map and **1.5 km** on the ground.
+
+1. [Create your own repository from this template](#get-the-project). Use
+   `main` as the default branch and make sure GitHub Actions is enabled.
+2. Change **Route A** to **Route B** in `handout.md` and push to `main`.
+3. In your repository, open **Actions → Markdown to PDF and DOCX**. Choose
+   the run for your commit. Under **Artifacts**, download `handout.pdf` and
+   `handout.docx`. Check for **Route B** in both.
+
+You can also select **Run workflow** to rebuild without editing.
+GitHub requires sign-in and read access for [artifact downloads](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts).
+The sample files above stay at **Route A**. The [workflow](.github/workflows/handout.yml)
+writes each new pair to a temporary directory on the runner and uploads only
+those two files. It never commits them to your repository.
+
+Use UTF-8 Markdown without linked images. Keep private documents out of public
+repositories and runs. For a [local export](#export-your-own-markdown-file),
+use `../handout.md` as the input from `markdown-to-pdf-docx`.
+
+[Report a workflow result](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=GitHub%20Actions%20Markdown%20export).
+Mention which file showed your edit or which step failed. Reports are public.
+Please use the sample and leave out private text and logs.
 
 ## Convert Markdown to PDF and DOCX
 
