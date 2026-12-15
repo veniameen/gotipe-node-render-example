@@ -244,6 +244,7 @@ Look for two things.
   lines. The last one ends with `062063064FINISH";`.
 - **Page break.** Page one ends with `row-27`. Page two starts with `row-28`.
   Follow the numbers down to `row-52`, then look for the line below the code block.
+  You can also [check the row labels against the CropBox](#check-the-pdf-cropbox).
 
 To generate your own copy, start in the [full project](#get-the-project).
 The smaller exporter ZIP doesn't include this test file.
@@ -277,6 +278,26 @@ One reader difference matters if you index PDFs. On this file, Poppler and macOS
 PDFKit returned the expected characters after ignoring whitespace. Python's
 `pypdf` 6.16.2 inserted NUL characters with `extract_text()`. For a code search
 index, keep the Markdown source.
+
+### Check the PDF CropBox
+
+The CropBox sets the part of a PDF page a viewer normally shows. If someone
+crops the bottom of page one after export, the text check above can still
+find `row-27` even when you can't see it.
+
+From `markdown-to-pdf-docx`, use a version of Poppler that supports
+`pdftotext -cropbox -tsv`. Run the check on the sample, then try your copy.
+
+```sh
+node ../check-crop.mjs ../media/long-code.pdf
+```
+
+[The script](check-crop.mjs) expects the layout of this two-page example.
+It checks the order and all four edges of the 52 numbered word boxes.
+With Poppler 26.02.0, cropping 96 points off the bottom of page one produced
+`Page 1: missing row-27 in CropBox text.` A smaller cut can leave the label
+in the text while its box crosses the edge. Look at both pages in a viewer
+to check what you can see.
 
 [Report a missing character or row](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Node%20PDF%20code%20block).
 Include the PDF viewer, the last characters you see and the two row numbers.
