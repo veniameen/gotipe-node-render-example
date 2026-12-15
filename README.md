@@ -10,6 +10,7 @@ Choose the input you already have.
 | Long code in Markdown | A PDF with one code block across two pages | [Open the PDF](media/long-code.pdf) or [check the page break](#long-code-blocks-in-markdown-to-pdf-export) |
 | Your own Markdown file | PDF and editable Word document (DOCX) | [Export a local file](#export-your-own-markdown-file) |
 | Markdown with a table and a logo | PDF and editable Word document (DOCX) | [Run the export](#convert-markdown-to-pdf-and-docx) or [try it in your browser](https://gotipe.com/docs/conversion/overview/?utm_source=github&utm_medium=referral&utm_campaign=node_markdown_export#try-the-proposal-in-your-browser) |
+| HTML tags in the PDF or pipes in Word | Three copies of one timetable, only one native Word table | [Compare the files](markdown-tables.md) or [run the sample](#check-a-timetable-before-export) |
 
 The renderer and table edit share the root lockfile. Only the PDF and DOCX
 example installs the WebAssembly exporter.
@@ -195,6 +196,23 @@ numbers are plain text. Keep the Markdown file for text processing.
 [Report the proposal result](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Node%20proposal%20export).
 Did the site visit change in both files? Reports are public. Use the sample amounts
 and omit client data, paths and credentials.
+
+### Check a timetable before export
+
+If you can read `<td>` in your PDF, start with the
+[three versions of the same timetable](markdown-tables.md).
+From the root of this repository, with Node.js 24 and npm, run
+
+```sh
+cd markdown-to-pdf-docx
+npm ci --ignore-scripts --no-audit --no-fund
+node train.mjs
+```
+
+[The script](markdown-to-pdf-docx/train.mjs) prints the output directory.
+Open `tags.pdf`, `pipes.pdf` and `train.pdf` side by side. All three show
+09:14. Of their Word counterparts, only `train.docx` contains a table.
+The example uses a new directory each time.
 
 ### Export your own Markdown file
 
