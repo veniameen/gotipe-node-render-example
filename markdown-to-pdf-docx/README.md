@@ -25,7 +25,7 @@ npm start -- --input "../My note.md"
 Open `document.pdf` and `document.docx` in the new `review-*` directory. Find
 a line from your note in both. The script reads the source locally and leaves
 it untouched. Start with a text note. This command has no image resolver for
-file paths or remote URLs. The proposal below uses its own bundled logo.
+file paths or remote URLs. If you see `requires resolveImage`, [choose a local logo](#use-your-own-logo).
 
 ## Try a table and a local image
 
@@ -40,6 +40,45 @@ Look for EUR 250 in the first item of the table in both new files. The other fee
 The logo sits on its own line. Both exporters ask `resolveImage` for `./gotipe-logo-64.webp`. The callback reads only the bundled logo, even if a different file exists next to it. Try changing the link to `./missing.webp`. The script should stop before writing a pair. It never uses the supplied path to open a file or fetch a URL. Inline data images are handled separately by the exporters.
 
 [Share the proposal export result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Node%20proposal%20export). Did the new fee reach both files? Reports are public. Use the sample amounts and leave out your own documents, paths and credentials.
+
+## Use your own logo
+
+Stay in the same folder. Try the included proposal first.
+
+```sh
+node with-logo.mjs proposal.md gotipe-logo-64.webp
+```
+
+In the new `review-*` folder, look for the logo above the heading in
+`document.pdf` and `document.docx`. This command uses A4 for the PDF.
+
+Put a UTF-8 note called `My proposal.md` and a small `logo.png` next to the
+`markdown-to-pdf-docx` folder. In the note, leave a blank line on each side of the image.
+
+```md
+![Company logo](./logo.png)
+
+| Item | Fee |
+| --- | ---: |
+| Site visit | EUR 250 |
+```
+
+```sh
+node with-logo.mjs "../My proposal.md" "../logo.png"
+```
+
+Check the logo and the revised fee in both files. In Word, try editing the fee
+in its table cell. Each run keeps the previous pair in a separate folder.
+
+The second argument selects the only external image file the script reads.
+Its filename must match the name after `./` exactly. Other paths and remote
+URLs passed to the image resolver stop the export. Embedded data images are
+handled separately. Keep your inputs and generated documents private.
+
+[Ask for help or share a result](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Local%20proposal%20export).
+Did the logo and price come through in both formats? Say whether you used the
+sample or your own file. This is public. Omit documents, filenames, paths,
+client details and actual amounts.
 
 ## Packages and rights
 

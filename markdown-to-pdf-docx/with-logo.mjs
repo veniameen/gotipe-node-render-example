@@ -7,7 +7,9 @@ import { parseMarkdown } from "@gotipe/markdown";
 class ProposalError extends Error {}
 
 function rejectImage() {
-  throw new ProposalError("Put the logo on its own line. Use ./ followed by the exact logo filename.");
+  throw new ProposalError(
+    "Put the logo on its own line. Use ./ followed by the exact logo filename.",
+  );
 }
 
 async function exportProposal(source, name, bytes) {
@@ -19,7 +21,7 @@ async function exportProposal(source, name, bytes) {
     const options = {
       async resolveImage(src) {
         // Only the command line selects a file. Never open a path from the document.
-        if (src !== "./" + name) rejectImage();
+        if (src !== `./${name}`) rejectImage();
         used = true;
         return bytes;
       },
@@ -62,7 +64,9 @@ try {
     console.error("The Markdown file must be UTF-8.");
   } else {
     const code = /^[A-Z0-9_]+$/.test(error?.code) ? error.code : "EXPORT_FAILED";
-    console.error(`Could not export the proposal (${code}). Check both files and the output folder.`);
+    console.error(
+      `Could not export the proposal (${code}). Check both files and the output folder.`,
+    );
   }
   process.exitCode = 1;
 }

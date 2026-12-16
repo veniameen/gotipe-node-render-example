@@ -259,10 +259,12 @@ Use only the sample text.
 ### Export a proposal with your own logo
 
 If the text-only command stops at `requires resolveImage`, choose the image
-yourself. Use the [full project](#get-the-project) for this example. The small
-exporter ZIP only has the text command and the bundled proposal.
+yourself. The [exporter ZIP](https://gotipe.com/examples/gotipe-markdown-export.zip)
+([SHA-256](https://gotipe.com/examples/gotipe-markdown-export.zip.sha256)) and
+the [full project](#get-the-project) both include `with-logo.mjs`.
 
-From the repository root, try the sample first with Node.js 24.
+From the folder containing `markdown-to-pdf-docx`, try the sample with Node.js 24.
+If you already installed the packages in that directory, run just the last line there.
 
 ```sh
 cd markdown-to-pdf-docx
@@ -298,8 +300,8 @@ images are handled separately by the exporters. The PDF uses A4. Word may
 reflow the document. The DOCX table has editable cells without visible borders.
 Keep private output out of version control.
 
-Run `node --test with-logo.test.mjs` to check the sample, error cases and
-preservation of earlier exports.
+In the full project, run `node --test with-logo.test.mjs` to check the sample,
+error cases and preservation of earlier exports.
 
 [Report what worked or ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Local%20proposal%20export).
 Did the logo and the revised fee reach both formats? Say whether you used
