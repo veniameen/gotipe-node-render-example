@@ -9,6 +9,7 @@ Choose the input you already have.
 | A Markdown handout in GitHub Actions | One PDF and one editable Word file per run | [Try the workflow](#export-markdown-to-pdf-and-docx-with-github-actions) or open the [PDF](media/handout.pdf) and [DOCX](media/handout.docx) |
 | Long code in Markdown | A PDF with one code block across two pages | [Open the PDF](media/long-code.pdf) or [check the page break](#long-code-blocks-in-markdown-to-pdf-export) |
 | Your own Markdown file | PDF and editable Word document (DOCX) | [Export a local file](#export-your-own-markdown-file) |
+| Your own proposal and a local logo | A4 PDF and editable Word table | [Choose one image](#export-a-proposal-with-your-own-logo) |
 | Markdown with a table and a logo | PDF and editable Word document (DOCX) | [Run the export](#convert-markdown-to-pdf-and-docx) or [try it in your browser](https://gotipe.com/docs/conversion/overview/?utm_source=github&utm_medium=referral&utm_campaign=node_markdown_export#try-the-proposal-in-your-browser) |
 | HTML tags in the PDF or pipes in Word | Three copies of one timetable, only one native Word table | [Compare the files](markdown-tables.md) or [run the sample](#check-a-timetable-before-export) |
 
@@ -250,6 +251,56 @@ To try the bundled `note.md`, run `npm start` in the same folder.
 [Try the Draft B2 edit](markdown-to-pdf-docx/README.md) and
 [report the note result](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Node%20Markdown%20export).
 Use only the sample text.
+
+### Export a proposal with your own logo
+
+If the text-only command stops at `requires resolveImage`, choose the image
+yourself. Use the [full project](#get-the-project) for this example. The small
+exporter ZIP only has the text command and the bundled proposal.
+
+From the repository root, try the sample first with Node.js 24.
+
+```sh
+cd markdown-to-pdf-docx
+npm ci --ignore-scripts --no-audit --no-fund
+node with-logo.mjs proposal.md gotipe-logo-64.webp
+```
+
+Open `document.pdf` and `document.docx` in the printed `review-*` folder.
+Find the logo above the heading and EUR 240 in the first table row. Change
+the amount to EUR 250 in a copy of the note and run the command with that
+copy. Check the new fee in both files. The first pair stays in its own folder.
+
+For your own proposal, use a UTF-8 Markdown file and a small logo with a
+simple file name. For a file called `logo.png`, put this on a line by itself,
+with a blank line before and after it.
+
+```md
+![Company logo](./logo.png)
+```
+
+Stay in `markdown-to-pdf-docx`. Keep both private inputs outside the clone.
+Replace both paths with your own.
+
+```sh
+node with-logo.mjs "/path/to/offer.md" "/path/to/logo.png"
+```
+
+[The script](markdown-to-pdf-docx/with-logo.mjs) reads the two files you name
+and writes a new pair locally. The name after `./` must match the second file's
+name exactly. The script never opens a path from the note. Other image paths
+and remote image URLs passed to the resolver stop the export. Embedded data
+images are handled separately by the exporters. The PDF uses A4. Word may
+reflow the document. The DOCX table has editable cells without visible borders.
+Keep private output out of version control.
+
+Run `node --test with-logo.test.mjs` to check the sample, error cases and
+preservation of earlier exports.
+
+[Report what worked or ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Local%20proposal%20export).
+Did the logo and the revised fee reach both formats? Say whether you used
+the sample or your own file. The report is public. Omit documents, file
+names, paths, customer details and actual amounts.
 
 ## Long code blocks in Markdown to PDF export
 
