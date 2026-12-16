@@ -8,6 +8,7 @@ Choose the input you already have.
 | Two Markdown tables | A one-byte price change and five reopen checks | [Try the table edit](#edit-the-second-markdown-table) or [watch the 12-second replay](media/second-table.mp4) |
 | A Markdown handout in GitHub Actions | One PDF and one editable Word file per run | [Try the workflow](#export-markdown-to-pdf-and-docx-with-github-actions) or open the [PDF](media/handout.pdf) and [DOCX](media/handout.docx) |
 | Long code in Markdown | A PDF with one code block across two pages | [Open the PDF](media/long-code.pdf) or [check the page break](#long-code-blocks-in-markdown-to-pdf-export) |
+| A PDF from your own Markdown | Page numbers to review for clipped text | [Check your PDF locally](#check-your-pdf-for-clipped-text) |
 | Your own Markdown file | PDF and editable Word document (DOCX) | [Export a local file](#export-your-own-markdown-file) |
 | Your own proposal and a local logo | A4 PDF and editable Word table | [Choose one image](#export-a-proposal-with-your-own-logo) |
 | Markdown with a table and a logo | PDF and editable Word document (DOCX) | [Run the export](#convert-markdown-to-pdf-and-docx) or [try it in your browser](https://gotipe.com/docs/conversion/overview/?utm_source=github&utm_medium=referral&utm_campaign=node_markdown_export#try-the-proposal-in-your-browser) |
@@ -91,6 +92,9 @@ fixture **in memory**; it does not read `document.json`. The assertions check:
   and preserves its Cyrillic, emoji and accented characters.
 - The input document remains unchanged, DOM globals are absent, and the optional
   WASM package is unavailable.
+
+The same test command runs [the page checks](check-pages.test.mjs) on synthetic
+word boxes. The tests need no Poppler installation.
 
 Run the CLI command separately to exercise reading an actual file. On December 1,
 2026, a clean standalone installation with Node.js 24.12.0 installed the two
@@ -302,6 +306,60 @@ Did the logo and the revised fee reach both formats? Say whether you used
 the sample or your own file. The report is public. Omit documents, file
 names, paths, customer details and actual amounts.
 
+## Check your PDF for clipped text
+
+Before sending a proposal, can you see the total at the bottom of the page?
+A text search can still find a price that a PDF viewer hides.
+
+Use the [full project](#get-the-project), Node.js 24 and Poppler with
+`pdftotext -cropbox -tsv` support. Start in the repository root. The
+[checker](check-pages.mjs) needs no npm install. Try the included export first.
+
+```sh
+node check-pages.mjs media/long-code.pdf
+```
+
+Expect `OK on 2 pages.` Compare the bottom of page one in the
+[original](media/long-code.pdf) and [cropped copy](media/long-code-cropped.pdf).
+We raised the bottom edge of the copy by 96 points after export. The last
+visible label changes from `row-27` to `row-26`.
+
+```sh
+node check-code.mjs media/long-code-cropped.pdf
+node check-pages.mjs media/long-code-cropped.pdf
+```
+
+The first command still finds `row-27`. The second prints
+`REVIEW page 1: Words differ between MediaBox and CropBox.` and exits with 1.
+With Poppler 26.02.0 even a cut of 83 points triggers a review. All the words
+are still present in both extractions, but one box crosses the bottom edge.
+
+Now [export your note](#export-your-own-markdown-file) or use the PDF you
+plan to send. Back in the root, replace the quoted path with the path to
+that PDF. The script reads it locally and prints no paths or document text.
+
+```sh
+node check-pages.mjs "../My proposal.pdf"
+```
+
+- **OK (exit 0)** means each page had the same words, including repeats, in the
+  full and cropped extractions. The cropped word boxes fit inside the page.
+- **REVIEW (exit 1)** names the page. A changed word list can point to a whole
+  missing line. A box can also cross an edge while the word is still present.
+  Check the indicated page in your viewer. A font box can extend past the last
+  visible pixel.
+- **UNKNOWN or a failed check (exit 2)** means at least one page had no measurable
+  text in either extraction, or the input or tool failed. Review any other flagged
+  pages too. The file and each extraction must fit in 16 MiB.
+
+[The comparison](page-bounds.mjs) checks the MediaBox and CropBox of the same PDF.
+It cannot spot a line missing from both, covered text, lost images or a wrong price.
+Compare the rendered page with your Markdown before sending it.
+
+[Ask for help or share the result](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=GoTipe%20PDF%20page%20check).
+Was this your own GoTipe export or the sample? Did the viewer show the whole
+line? The report is public. Omit files, paths, screenshots and customer details.
+
 ## Long code blocks in Markdown to PDF export
 
 If your Markdown editor cuts off code blocks in a PDF, try this file in both exporters.
@@ -349,6 +407,8 @@ PDFKit returned the expected characters after ignoring whitespace. Python's
 index, keep the Markdown source.
 
 ### Check the PDF CropBox
+
+For a document without the 52 numbered rows, use [the general page check](#check-your-pdf-for-clipped-text).
 
 The CropBox sets the part of a PDF page a viewer normally shows. If someone
 crops the bottom of page one after export, the text check above can still

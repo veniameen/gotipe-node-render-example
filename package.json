@@ -7,7 +7,7 @@
   "license": "MIT",
   "scripts": {
     "render": "node render-file.mjs",
-    "test": "node proof.mjs",
+    "test": "node proof.mjs && node --test check-pages.test.mjs",
     "table": "node second-table.mjs"
   },
   "engines": {
