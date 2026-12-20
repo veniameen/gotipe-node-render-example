@@ -240,12 +240,13 @@ Start in the repository root. The note is now two levels above the exporter.
 ```sh
 cd markdown-to-pdf-docx
 npm ci --ignore-scripts --no-audit --no-fund
-npm start -- --input "../../My note.md"
+node export.mjs --input "../../My note.md"
 ```
 
 If you just ran the proposal, stay in `markdown-to-pdf-docx` and run only
-the last line for your layout. You can use an absolute file path in quotes
-instead.
+the last line for your layout. You can use an absolute file path in quotes.
+npm prints its arguments. For private filenames, use `node export.mjs` in
+place of `npm start --` and keep your terminal history private.
 
 Check a line from your note in `document.pdf` and `document.docx` in the new
 `review-*` directory. Each run reads the file locally and leaves it untouched.
@@ -300,7 +301,7 @@ images are handled separately by the exporters. The PDF uses A4. Word may
 reflow the document. The DOCX table has editable cells without visible borders.
 Keep private output out of version control.
 
-In the full project, run `node --test with-logo.test.mjs` to check the sample,
+In the full project, run `node --test export.test.mjs with-logo.test.mjs` to check the sample,
 error cases and preservation of earlier exports.
 
 [Report what worked or ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Local%20proposal%20export).

@@ -15,17 +15,32 @@ The script parses the example once and uses the same headless document for both 
 
 ## Export your own Markdown file
 
-From `markdown-to-pdf-docx`, point the script at a UTF-8 file. For example, if
-`My note.md` is one directory above this one, run
+Use UTF-8. Keep the note and any logo **outside the project**, especially
+if you plan to push a Git commit. Stay in `markdown-to-pdf-docx` for both
+layouts. If you have a full project, the folder above you is still part of it.
+
+**Full GitHub project** (clone, template or full ZIP). Put `My note.md` beside
+the project folder, two levels above the script.
+
+```sh
+node export.mjs --input "../../My note.md"
+```
+
+**Small ZIP from gotipe.com**. Extract it into a private folder outside any
+repository. Put `My note.md` beside the extracted `markdown-to-pdf-docx` folder.
 
 ```sh
 npm start -- --input "../My note.md"
 ```
 
+npm prints the command arguments. To avoid echoing a private filename, use
+`node export.mjs --input "../My note.md"` directly. Keep terminal history private.
+Both commands also accept an absolute path in quotes.
+
 Open `document.pdf` and `document.docx` in the new `review-*` directory. Find
 a line from your note in both. The script reads the source locally and leaves
 it untouched. Start with a text note. This command has no image resolver for
-file paths or remote URLs. If you see `requires resolveImage`, [choose a local logo](#use-your-own-logo).
+file paths or remote URLs. For a proposal with an image, [choose a local logo](#use-your-own-logo).
 
 ## Try a table and a local image
 
@@ -52,8 +67,9 @@ node with-logo.mjs proposal.md gotipe-logo-64.webp
 In the new `review-*` folder, look for the logo above the heading in
 `document.pdf` and `document.docx`. This command uses A4 for the PDF.
 
-Put a UTF-8 note called `My proposal.md` and a small `logo.png` next to the
-`markdown-to-pdf-docx` folder. In the note, leave a blank line on each side of the image.
+Put `My proposal.md` and a small `logo.png` in the same private location as
+[the note above](#export-your-own-markdown-file). In the proposal, leave a blank
+line on each side of the image.
 
 ```md
 ![Company logo](./logo.png)
@@ -63,12 +79,23 @@ Put a UTF-8 note called `My proposal.md` and a small `logo.png` next to the
 | Site visit | EUR 250 |
 ```
 
+**Full GitHub project** (inputs beside the project folder)
+
+```sh
+node with-logo.mjs "../../My proposal.md" "../../logo.png"
+```
+
+**Small ZIP from gotipe.com** (inputs beside `markdown-to-pdf-docx`)
+
 ```sh
 node with-logo.mjs "../My proposal.md" "../logo.png"
 ```
 
-Check the logo and the revised fee in both files. In Word, try editing the fee
-in its table cell. Each run keeps the previous pair in a separate folder.
+Open both files and find the logo and EUR 250. Change the fee to EUR 260 in
+the Markdown and repeat the same command. Look for EUR 260 beside “Site visit”
+in the new PDF and in the editable Word cell. The first pair should still
+show EUR 250. If you don't need a logo, remove the image line and use the
+[plain Markdown command](#export-your-own-markdown-file) with the proposal path.
 
 The second argument selects the only external image file the script reads.
 Its filename must match the name after `./` exactly. Other paths and remote
