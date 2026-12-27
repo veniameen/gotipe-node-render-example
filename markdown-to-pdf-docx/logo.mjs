@@ -10,6 +10,7 @@ function rejectImage() {
   );
 }
 
+/** @param {string} source @param {string} name @param {Buffer} bytes */
 export async function exportProposal(source, name, bytes) {
   const { doc } = parseMarkdown(source);
   const editor = await createHeadlessEditor({ extensions: [] });
@@ -17,7 +18,7 @@ export async function exportProposal(source, name, bytes) {
     editor.setContent(doc);
     let used = false;
     const options = {
-      async resolveImage(src) {
+      async resolveImage(/** @type {string} */ src) {
         // Only the command line selects a file. Never open a path from the document.
         if (src !== `./${name}`) rejectImage();
         used = true;
@@ -26,7 +27,9 @@ export async function exportProposal(source, name, bytes) {
     };
     const pdf = await exportToPdf(editor, { ...options, pageSize: "a4" });
     if (!used) rejectImage();
+    used = false;
     const docx = await exportToDocx(editor, options);
+    if (!used) rejectImage();
     return { pdf, docx };
   } finally {
     editor.destroy();

@@ -56,6 +56,11 @@ The logo sits on its own line. Both exporters ask `resolveImage` for `./gotipe-l
 
 [Share the proposal export result on GitHub](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Node%20proposal%20export). Did the new fee reach both files? Reports are public. Use the sample amounts and leave out your own documents, paths and credentials.
 
+A change in a Word cell stays in that copy. To update the PDF too, apply
+the approved change in the Markdown source and export again. In the full
+project you can [check a PDF and DOCX before sending](../README.md#check-a-pdf-and-docx-before-sending)
+without writing another pair.
+
 ## Use your own logo
 
 Stay in the same folder. Try the included proposal first.

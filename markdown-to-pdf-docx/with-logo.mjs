@@ -2,6 +2,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { exportProposal, ProposalError } from "./logo.mjs";
 
+/** @param {string[]} args */
 async function run([input, logo, extra]) {
   if (!input || !logo || extra !== undefined) {
     throw new ProposalError("Usage: node with-logo.mjs proposal.md logo.webp");
@@ -25,12 +26,14 @@ try {
   await run(process.argv.slice(2));
 } catch (error) {
   // Avoid printing paths, document excerpts or image URLs in a public error report.
+  const reason = error instanceof Error && "code" in error ? error.code : undefined;
   if (error instanceof ProposalError) {
     console.error(error.message);
-  } else if (error?.code === "ERR_ENCODING_INVALID_ENCODED_DATA") {
+  } else if (reason === "ERR_ENCODING_INVALID_ENCODED_DATA") {
     console.error("The Markdown file must be UTF-8.");
   } else {
-    const code = /^[A-Z0-9_]+$/.test(error?.code) ? error.code : "EXPORT_FAILED";
+    const code =
+      typeof reason === "string" && /^[A-Z0-9_]+$/.test(reason) ? reason : "EXPORT_FAILED";
     console.error(
       `Could not export the proposal (${code}). Check both files and the output folder.`,
     );

@@ -11,6 +11,7 @@ Choose the input you already have.
 | A PDF from your own Markdown | Page numbers to review for clipped text | [Check your PDF locally](#check-your-pdf-for-clipped-text) |
 | Your own Markdown file | PDF and editable Word document (DOCX) | [Export a local file](#export-your-own-markdown-file) |
 | Your own proposal and a local logo | A4 PDF and editable Word table | [Choose one image](#export-a-proposal-with-your-own-logo) |
+| A returned DOCX and the PDF you plan to send | See which file differs from a fresh export | [Check both files locally](#check-a-pdf-and-docx-before-sending) |
 | Markdown with a table and a logo | PDF and editable Word document (DOCX) | [Run the export](#convert-markdown-to-pdf-and-docx) or [try it in your browser](https://gotipe.com/docs/conversion/overview/?utm_source=github&utm_medium=referral&utm_campaign=node_markdown_export#try-the-proposal-in-your-browser) |
 | HTML tags in the PDF or pipes in Word | Three copies of one timetable, only one native Word table | [Compare the files](markdown-tables.md) or [run the sample](#check-a-timetable-before-export) |
 
@@ -202,6 +203,62 @@ numbers are plain text. Keep the Markdown file for text processing.
 Did the site visit change in both files? Reports are public. Use the sample amounts
 and omit client data, paths and credentials.
 
+### Check a PDF and DOCX before sending
+
+A reviewer changes the site visit from EUR 240 to EUR 255 in the DOCX.
+The PDF still says EUR 240. Running the exporter again reads the Markdown,
+so the new PDF will also say EUR 240 until you update the source.
+
+Use the [full project](#get-the-project) with Node.js 24. The smaller site ZIP
+only exports files. From the project root, make a sample pair.
+
+```sh
+cd markdown-to-pdf-docx
+npm ci --ignore-scripts --no-audit --no-fund
+npm run proposal
+```
+
+Replace `review-ABC123` with the folder printed by that run.
+
+```sh
+node check-pair.mjs "review-ABC123/proposal.pdf" "review-ABC123/proposal.docx" proposal
+```
+
+Both lines should say `MATCH`. Save a copy of the DOCX as `reviewed.docx`
+in that folder. Change the site visit fee in the copy, save and close it.
+Check the original PDF against that copy.
+
+```sh
+node check-pair.mjs "review-ABC123/proposal.pdf" "review-ABC123/reviewed.docx" proposal
+```
+
+Expect `PDF: MATCH` and `DOCX: REVIEW`. Keep the returned file. If you accept
+the change, update the fee in `proposal.md` and run `npm run proposal` again.
+Open both new files and confirm EUR 255, EUR 120 and EUR 90 in that order.
+
+**For your own files**, give the PDF and DOCX paths first, even if they live
+in different folders. Choose the line for the command you used to export.
+Keep private inputs and outputs outside Git.
+
+| Original command | What to put after the two paths |
+| --- | --- |
+| `node export.mjs --input …` | `--input "../../My note.md"` |
+| `node with-logo.mjs …` | `--logo "../../My proposal.md" "../../logo.png"` |
+| `npm start` with the bundled note | `note` |
+| `npm run proposal` | `proposal` |
+
+The check renders the current source in memory and compares each file byte
+for byte. It leaves all files untouched. A match means the same exporter
+produced identical bytes (exit 0 for two matches). A different version, a
+changed logo or simply saving a DOCX again can trigger `REVIEW` (exit 1).
+Check the actual edits and layout yourself. Exit 2 means the check could
+not run. Keep terminal history private.
+
+[Share one result or ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Checking%20a%20PDF%20and%20DOCX).
+Was this your own file or the sample? Which file needed review, and did the
+agreed change reach both? Replies are public. Omit documents, paths, logs,
+names and prices.
+
 ### Check a timetable before export
 
 If you can read `<td>` in your PDF, start with the
@@ -259,8 +316,8 @@ Use only the sample text.
 
 ### Export a proposal with your own logo
 
-If the text-only command stops at `requires resolveImage`, choose the image
-yourself. The [exporter ZIP](https://gotipe.com/examples/gotipe-markdown-export.zip)
+If you see “Check the image” after the text-only command, choose the
+logo yourself. The [exporter ZIP](https://gotipe.com/examples/gotipe-markdown-export.zip)
 ([SHA-256](https://gotipe.com/examples/gotipe-markdown-export.zip.sha256)) and
 the [full project](#get-the-project) both include `with-logo.mjs`.
 
@@ -299,9 +356,10 @@ name exactly. The script never opens a path from the note. Other image paths
 and remote image URLs passed to the resolver stop the export. Embedded data
 images are handled separately by the exporters. The PDF uses A4. Word may
 reflow the document. The DOCX table has editable cells without visible borders.
-Keep private output out of version control.
+Keep private output out of version control. Before sending a revised offer,
+[check the PDF and DOCX](#check-a-pdf-and-docx-before-sending) with the same logo.
 
-In the full project, run `node --test export.test.mjs with-logo.test.mjs` to check the sample,
+In the full project, run `node --test *.test.mjs` to check the sample,
 error cases and preservation of earlier exports.
 
 [Report what worked or ask for help](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Local%20proposal%20export).
