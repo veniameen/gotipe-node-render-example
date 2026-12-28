@@ -114,7 +114,7 @@ client details and actual amounts.
 
 ## Packages and rights
 
-The four installed packages are MIT licensed. The prebuilt GoTipe UI uses separate commercial terms. The logo identifies the sample. Replace it with your own artwork for a client project.
+The four installed packages are MIT licensed. The logo identifies the sample. Replace it with your own artwork for a client project.
 
 [PDF options](https://gotipe.com/docs/conversion/pdf/) · [Word options](https://gotipe.com/docs/conversion/docx/) · [Package licenses](https://gotipe.com/docs/resources/licensing/) · [Source](https://github.com/veniameen/gotipe)
 

@@ -94,4 +94,4 @@ Both bad copies failed here. Mind you, so would a timetable with a perfectly rea
 
 If you’ve already got a table in a GoTipe editor, [send the document JSON to the writers](https://gotipe.com/docs/conversion/server/?utm_source=github&utm_medium=referral&utm_campaign=raw_table#export-document-json-to-pdf-and-docx). You can leave Markdown out of it.
 
-We maintain GoTipe. The four GoTipe packages in this example are MIT-licensed. The ready-made editor UI has a commercial license. We drafted this article with AI assistance and checked the PDF text and the DOCX XML on macOS. We didn’t open the files in Microsoft Word.
+We maintain GoTipe. The four GoTipe packages in this example are MIT-licensed. We drafted this article with AI assistance and checked the PDF text and the DOCX XML on macOS. We didn’t open the files in Microsoft Word.

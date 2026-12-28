@@ -497,11 +497,10 @@ Please use the sample file and keep private code out of the report.
 
 - [Server conversion guide](https://gotipe.com/docs/conversion/server/)
 - [Core package source](https://github.com/veniameen/gotipe/tree/main/packages/core)
-- [GoTipe license boundaries](https://gotipe.com/docs/resources/licensing/)
+- [GoTipe licensing](https://gotipe.com/docs/resources/licensing/)
 
 The example code, `@gotipe/core`, `@gotipe/markdown`, `@gotipe/export` and
-`@gotipe/export-wasm` are MIT-licensed. The logo identifies GoTipe. GoTipe's
-separate ready-made editor UI and themes use commercial licenses and are not
-included here. See [LICENSE](LICENSE).
+`@gotipe/export-wasm` are MIT-licensed. The logo identifies GoTipe.
+See [LICENSE](LICENSE).
 
 This is a GoTipe-maintained example, prepared with AI assistance.
