@@ -116,6 +116,6 @@ client details and actual amounts.
 
 The four installed packages are MIT licensed. The logo identifies the sample. Replace it with your own artwork for a client project.
 
-[PDF options](https://gotipe.com/docs/conversion/pdf/) · [Word options](https://gotipe.com/docs/conversion/docx/) · [Package licenses](https://gotipe.com/docs/resources/licensing/) · [Source](https://github.com/veniameen/gotipe)
+[PDF options](https://gotipe.com/docs/conversion/pdf/) · [Word options](https://gotipe.com/docs/conversion/docx/) · [Package licenses](https://github.com/veniameen/gotipe/blob/main/docs-site/resources/licensing.md) · [Source](https://github.com/veniameen/gotipe)
 
 Prepared by the GoTipe project with AI assistance.
