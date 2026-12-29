@@ -1,6 +1,12 @@
 # Render documents with GoTipe in Node.js
 
-Choose the input you already have.
+[Open a Markdown file in your browser](https://veniameen.github.io/gotipe-node-render-example/)
+and download an A4 PDF and an editable Word document. Try **Load example**,
+change **EUR 240** to **EUR 250** and compare the two downloads. The browser
+processes your draft locally. [See the limits and the source](browser/).
+
+The example and its GoTipe packages are [free under MIT](LICENSE), including for
+commercial use. For Node.js, start with the input you have.
 
 | Input | Output | Start here |
 | --- | --- | --- |

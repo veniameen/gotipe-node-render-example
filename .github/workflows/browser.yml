@@ -1,0 +1,68 @@
+name: Browser Markdown export
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - browser/**
+      - markdown-to-pdf-docx/proposal.md
+      - markdown-to-pdf-docx/gotipe-logo-64.webp
+      - .github/workflows/browser.yml
+      - LICENSE
+  pull_request:
+    paths:
+      - browser/**
+      - markdown-to-pdf-docx/proposal.md
+      - markdown-to-pdf-docx/gotipe-logo-64.webp
+      - .github/workflows/browser.yml
+      - LICENSE
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: browser
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.12.0'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Check bundled notices and renderer
+        run: |
+          test -s dist/index.html
+          test -s dist/assets/*.wasm
+          grep -Fq '@gotipe/export-wasm@0.1.2 / LICENSE' dist/licenses.txt
+          grep -Fq 'licenses/fonts/' dist/licenses.txt
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        if: github.repository == 'veniameen/gotipe-node-render-example' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: browser/dist
+  deploy:
+    needs: build
+    if: github.repository == 'veniameen/gotipe-node-render-example' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        id: deployment

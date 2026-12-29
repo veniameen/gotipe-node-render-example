@@ -1,0 +1,81 @@
+:root {
+  --ink: #142a33;
+  --muted: #52646c;
+  --border: #d7dddb;
+  --accent: #006451;
+  --tint: #eaf5ee;
+  --white: #fff;
+  --code: #f3f5f4;
+  --focus: #136ad3;
+  --error: #9c371e;
+  --red: #bd4d35;
+  --blue: #305cab;
+  --shadow: 0 3px 6px #142a3306, 0 10px 24px #142a3305;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: #f8f9f6;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: auto; width: min(1072px, 91%) }
+header, footer, .bar, .base, .format { display: flex; align-items: center; gap: 16px }
+header, footer { justify-content: space-between; padding: 22px 0; font-size: .88rem }
+header { border-bottom: 1px solid var(--border) }
+a, .link { color: var(--accent); text-underline-offset: .21em }
+header a, button, #pair a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none; font-weight: 600 }
+.brand { color: var(--ink); letter-spacing: -.04em; font-weight: 740; font-size: 1.28rem; gap: 10px }
+.brand img { border-radius: 9px }
+svg { flex-shrink: 0; height: 18px; width: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round }
+h1, h2, h3, p { margin: 0 }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.09; letter-spacing: -.04em; text-wrap: balance }
+h1 { margin-top: clamp(30px, 5vw, 58px); font-size: clamp(2.45rem, 5.2vw, 3.9rem) }
+h2 { font-size: 1.85rem; margin-bottom: 15px }
+h3 { font-size: 1rem }
+.lead { font-size: 1.12rem; margin-top: 12px }
+p, footer, small { color: var(--muted) }
+p, button, #pair a { font-size: .91rem }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, 34%); gap: 22px; margin: 32px 0 18px }
+fieldset, section { margin: 0; background: var(--white); border: 1px solid var(--border); border-radius: 17px; box-shadow: var(--shadow); min-width: 0 }
+fieldset { padding: 0; display: flex; flex-direction: column }
+.bar, .base { padding: 11px 19px; flex-wrap: wrap; gap: 6px 15px }
+.bar { border-bottom: 1px solid var(--border) }
+.base { border-top: 1px solid var(--border) }
+label { margin-right: auto; font-weight: 640 }
+button, #pair a { font-family: inherit; border: 1px solid var(--border); background: var(--white); color: var(--ink); padding: 0 14px; cursor: pointer; min-height: 38px; border-radius: 8px }
+.link { border: 0; padding: 0 }
+button:disabled { opacity: .56; cursor: default }
+button:not(:disabled):hover, header a:hover, #pair a:hover { color: var(--accent); text-decoration: underline }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
+textarea, code { font: .9rem/1.58 ui-monospace, Menlo, Consolas, monospace }
+textarea { width: 100%; display: block; flex: 1; padding: 19px; border: 0; color: var(--ink); background: var(--white); resize: none; min-height: 260px }
+textarea:focus-visible { outline-offset: -3px }
+textarea::placeholder { color: var(--muted); opacity: .93 }
+small { margin-left: auto; font-variant-numeric: tabular-nums }
+section { padding: clamp(20px, 2.4vw, 30px) }
+.format { padding: 17px 0; border-top: 1px solid var(--border) }
+.paper { width: 37px; height: 44px; color: var(--red); fill: #fff7f2 }
+.word { color: var(--blue); fill: #f4f8ff }
+#export, #pair a { width: 100%; min-height: 48px; font-size: 1rem }
+#export, #pair { margin-top: 13px }
+#export { background: var(--accent); color: var(--white); border: 0 }
+#export:hover:enabled { color: var(--white); text-decoration: none; background: var(--ink) }
+#pair { display: grid; gap: 8px }
+#pair a { color: var(--accent); background: var(--tint); border-color: transparent }
+#status { font-size: .86rem; margin-top: 12px; min-height: 3em; overflow-wrap: anywhere }
+#status.error { color: var(--error) }
+main > p:not(.lead) { margin-top: 8px; max-width: 87ch }
+code { background: var(--code); color: var(--ink); overflow-wrap: anywhere }
+footer { margin-top: 35px; border-top: 1px solid var(--border); flex-wrap: wrap }
+@media (max-width: 800px) {
+  .workspace { grid-template-columns: 1fr; gap: 16px; margin-top: 24px }
+  textarea { min-height: 230px; font-size: 1rem }
+  .format { padding: 12px 0 }
+}
+@media (max-width: 480px) {
+  .bar, .base { padding: 10px 14px }
+  label { width: 100% }
+  #open { margin-left: auto }
+  .bar button, .base button { min-height: 42px }
+  header, footer { font-size: .8rem; gap: 8px }
+  .lead { font-size: 1rem }
+}
