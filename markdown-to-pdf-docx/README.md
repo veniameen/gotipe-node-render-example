@@ -42,6 +42,11 @@ a line from your note in both. The script reads the source locally and leaves
 it untouched. Start with a text note. This command has no image resolver for
 file paths or remote URLs. For a proposal with an image, [choose a local logo](#use-your-own-logo).
 
+Did the same line appear in both files? [Share the result of your own export](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Local%20Markdown%20export).
+Sign in to GitHub and say which formats you checked and what happened.
+The issue is public. Omit the line itself, file names, paths, attachments,
+credentials and customer details.
+
 ## Try a table and a local image
 
 Open the [sample PDF](https://gotipe.com/examples/markdown-proposal/proposal.pdf) and [Word document](https://gotipe.com/examples/markdown-proposal/proposal.docx). In `proposal.md`, change the site visit from EUR 240 to EUR 250. Run the following command from the same folder.

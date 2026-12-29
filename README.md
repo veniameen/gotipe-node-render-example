@@ -315,6 +315,11 @@ Check a line from your note in `document.pdf` and `document.docx` in the new
 `review-*` directory. Each run reads the file locally and leaves it untouched.
 Keep private files outside your clone.
 
+Did the same line appear in both files? [Share the result of your own export](https://github.com/veniameen/gotipe/issues/new?template=integration_help.yml&title=Local%20Markdown%20export).
+Sign in to GitHub and say which formats you checked and what happened.
+The issue is public. Omit the line itself, file names, paths, attachments,
+credentials and customer details.
+
 To try the bundled `note.md`, run `npm start` in the same folder.
 [Try the Draft B2 edit](markdown-to-pdf-docx/README.md) and
 [report the note result](https://github.com/veniameen/gotipe/issues/new?template=example_result.yml&title=Node%20Markdown%20export).
