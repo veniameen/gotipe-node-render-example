@@ -1,0 +1,21 @@
+# GoTipe Markdown to PDF and Word
+
+> [Open the browser exporter](https://veniameen.github.io/gotipe-node-render-example/) to make an A4 PDF and an editable Word document (DOCX) from the same Markdown draft.
+
+## Try a revision
+
+1. Choose **Load example** to open the fictional North Pier proposal. Choose **Create both files** and download the PDF and DOCX.
+2. In the Markdown table, change the Site visit fee from EUR 240 to EUR 250. Create and download both files again.
+3. Open the new pair. Check that the logo and EUR 250 appear in both files and that the Word table is editable. Editing Word alone leaves the PDF unchanged.
+
+## Use your own draft
+
+The page loads fonts and a WebAssembly renderer. Once **Open file** is enabled, you can disconnect. The tab processes the text and logo locally. Save your changes separately before closing it.
+
+Open a trusted UTF-8 file up to 64 KiB or paste text. For one local logo, put `![Logo](./logo.png)` on its own line with blank lines around it. Choose **Add PNG logo** and select the matching PNG (up to 1 MiB and 2048 × 2048 pixels). Remote images are unavailable.
+
+## Links
+
+- [Browser source and local setup](https://github.com/veniameen/gotipe-node-render-example/tree/main/browser)
+- [MIT license](https://github.com/veniameen/gotipe-node-render-example/blob/main/LICENSE) and [bundled software and font notices](https://veniameen.github.io/gotipe-node-render-example/licenses.txt)
+- [Share a result or problem on GitHub](https://github.com/veniameen/gotipe/issues/2). Replies are public. Describe the action and outcome only. Omit documents, screenshots, names, file paths and client details.

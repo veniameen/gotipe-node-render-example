@@ -1,5 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { build } from "vite";
+import { pagesMetadata } from "./pages.mjs";
 
 const read = (file) => readFileSync(file, "utf8");
 const { dependencies } = JSON.parse(read("package.json"));
@@ -22,7 +24,7 @@ for (const name of [...Object.keys(dependencies), "vite"]) {
   }
 }
 
-await build({
+const config = {
   configFile: false,
   publicDir: false,
   base: "./",
@@ -34,4 +36,10 @@ await build({
       this.emitFile({ type: "asset", fileName: "licenses.txt", source: notices.join("\n\n") });
     },
   }],
-});
+};
+
+export function buildExporter(env, write = true) {
+  return build({ ...config, build: { write }, plugins: [...config.plugins, pagesMetadata(env)] });
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await buildExporter(process.env);
