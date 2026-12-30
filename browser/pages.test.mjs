@@ -26,7 +26,7 @@ async function files(env) {
   return Object.fromEntries(output.map((file) => [file.fileName, file.source ?? file.code]));
 }
 
-test("the published head and its two assets are the only differences from a portable build", async () => {
+test("the published head and its reference files stay out of portable builds", async () => {
   const local = await files({});
   const site = await files(pages);
   const html = site["index.html"];
@@ -49,6 +49,17 @@ test("the published head and its two assets are the only differences from a port
   assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
   assert.equal(Buffer.from(site["llms.txt"]).toString(), readFileSync("llms.txt", "utf8"));
+  const guides = ["../README.md", "README.md", "llms.txt"].map((file) => readFileSync(file, "utf8"));
+  const signatures = { mp4: [4, "ftyp"], vtt: [0, "WEBVTT"], pdf: [0, "%PDF-"], docx: [0, "PK\x03\x04"] };
+  for (const [extension, [offset, signature]] of Object.entries(signatures)) {
+    const name = "proposal." + extension;
+    assert.equal(local[name], undefined);
+    const bytes = Buffer.from(site[name]);
+    assert.deepEqual(bytes, readFileSync(name));
+    assert.equal(bytes.toString("ascii", offset, offset + signature.length), signature);
+    for (const guide of guides) assert.ok(guide.includes("(" + url + name + ")"), name);
+    delete site[name];
+  }
   delete site["llms.txt"];
   delete site["preview.png"];
   delete site["index.html"];

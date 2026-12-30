@@ -25,6 +25,22 @@ Check the output before sharing.
 GitHub replies are public. Describe just the action and what happened. Leave
 out file names, documents, screenshots and client details.
 
+## Check the two fees
+
+[Watch the 24-second example](https://veniameen.github.io/gotipe-node-render-example/proposal.mp4) · [Captions](https://veniameen.github.io/gotipe-node-render-example/proposal.vtt) · [Open the PDF](https://veniameen.github.io/gotipe-node-render-example/proposal.pdf) · [Download the DOCX](https://veniameen.github.io/gotipe-node-render-example/proposal.docx)
+
+The first pair in the video shows what happens if you change only the Word
+document. To reproduce it, export the loaded example, keep the PDF and edit
+the Site visit cell in a copy of the DOCX. The original PDF still says EUR 240.
+Go back to the Markdown, change the same fee to EUR 250 and export a fresh pair.
+The two downloads above come from this second export. The other fees stay at
+EUR 120 and EUR 90.
+
+The video uses Chrome captures, labels and a pointer added for clarity.
+The first DOCX edit changed a single table cell in the document XML.
+LibreOffice rendered the DOCX previews. Spacing and fonts can vary by reader.
+The proposal is fictional. The video and example were prepared with AI assistance.
+
 ## Run locally
 
 From this directory with Node.js 24 and npm, run

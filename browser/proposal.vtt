@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+The Word table now says EUR 250 for a site visit.
+The PDF still says EUR 240.
+
+00:00:04.000 --> 00:00:08.500
+In the Markdown proposal, change the Site visit
+fee from EUR 240 to EUR 250.
+
+00:00:08.500 --> 00:00:10.250
+Choose Create both files.
+
+00:00:10.250 --> 00:00:13.500
+Download the new PDF and DOCX.
+This browser tab worked offline after loading.
+
+00:00:13.500 --> 00:00:17.500
+The logo appears in both files.
+LibreOffice shows the Word document here.
+
+00:00:17.500 --> 00:00:20.750
+The PDF and editable Word table
+now agree on EUR 250.
+
+00:00:20.750 --> 00:00:24.000
+Choose Open file to try your own Markdown.
+Check the fee in both downloads.

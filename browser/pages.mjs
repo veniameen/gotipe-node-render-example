@@ -31,7 +31,8 @@ export function pagesMetadata(env) {
       ].map((tag) => ({ ...tag, injectTo: "head" }));
     },
     generateBundle() {
-      for (const fileName of ["llms.txt", "preview.png"]) {
+      const assets = ["llms.txt", "preview.png", "proposal.mp4", "proposal.vtt", "proposal.pdf", "proposal.docx"];
+      for (const fileName of assets) {
         this.emitFile({ type: "asset", fileName, source: readFileSync(fileName) });
       }
     },

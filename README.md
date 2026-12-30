@@ -5,6 +5,14 @@ and download an A4 PDF and an editable Word document. Try **Load example**,
 change **EUR 240** to **EUR 250** and compare the two downloads. The browser
 processes your draft locally. [See the limits and the source](browser/).
 
+[Watch the 24-second example](https://veniameen.github.io/gotipe-node-render-example/proposal.mp4) · [Captions](https://veniameen.github.io/gotipe-node-render-example/proposal.vtt) · [Open the PDF](https://veniameen.github.io/gotipe-node-render-example/proposal.pdf) · [Download the DOCX](https://veniameen.github.io/gotipe-node-render-example/proposal.docx)
+
+**Why do the two prices differ?** Editing a Word table leaves the earlier PDF
+unchanged. In the North Pier sample, update the **Site visit** row in Markdown
+and choose **Create both files** again. Open the new pair and look for **EUR 250**
+and the logo in each file. The video uses real downloads, a modified DOCX copy
+and LibreOffice previews. [How to reproduce the check](browser/#check-the-two-fees).
+
 The example and its GoTipe packages are [free under MIT](LICENSE), including for
 commercial use. For Node.js, start with the input you have.
 

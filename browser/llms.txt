@@ -8,6 +8,8 @@
 2. In the Markdown table, change the Site visit fee from EUR 240 to EUR 250. Create and download both files again.
 3. Open the new pair. Check that the logo and EUR 250 appear in both files and that the Word table is editable. Editing Word alone leaves the PDF unchanged.
 
+[Video](https://veniameen.github.io/gotipe-node-render-example/proposal.mp4) and [timed text](https://veniameen.github.io/gotipe-node-render-example/proposal.vtt) show why the old PDF keeps EUR 240 when only a Word cell changes. After updating the Markdown, compare the [new PDF](https://veniameen.github.io/gotipe-node-render-example/proposal.pdf) and [new DOCX](https://veniameen.github.io/gotipe-node-render-example/proposal.docx). Both list EUR 250 for the site visit.
+
 ## Use your own draft
 
 The page loads fonts and a WebAssembly renderer. Once **Open file** is enabled, you can disconnect. The tab processes the text and logo locally. Save your changes separately before closing it.
