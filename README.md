@@ -5,6 +5,10 @@ and download an A4 PDF and an editable Word document. Try **Load example**,
 change **EUR 240** to **EUR 250** and compare the two downloads. The browser
 processes your draft locally. [See the limits and the source](browser/).
 
+How did the export go? [Choose one answer in Google Forms](https://docs.google.com/forms/d/e/1FAIpQLSd_CdryJMyw_1_iylJK2gUJvXXh-iW1sQ2OmncSuA1cu9CBGg/viewform).
+The answer goes to the GoTipe team. No sign-in, email address or file required. For a public reply, [ask on GitHub](https://github.com/veniameen/gotipe/issues/2).
+Leave out names, files and private details.
+
 [Watch the 24-second example](https://veniameen.github.io/gotipe-node-render-example/proposal.mp4) · [Captions](https://veniameen.github.io/gotipe-node-render-example/proposal.vtt) · [Open the PDF](https://veniameen.github.io/gotipe-node-render-example/proposal.pdf) · [Download the DOCX](https://veniameen.github.io/gotipe-node-render-example/proposal.docx)
 
 **Why do the two prices differ?** Editing a Word table leaves the earlier PDF
