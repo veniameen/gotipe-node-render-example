@@ -370,8 +370,10 @@ node with-logo.mjs "/path/to/offer.md" "/path/to/logo.png"
 ```
 
 [The script](markdown-to-pdf-docx/with-logo.mjs) reads the two files you name
-and writes a new pair locally. The name after `./` must match the second file's
-name exactly. The script never opens a path from the note. Other image paths
+and writes a new pair locally. Match the filename exactly. In the full project
+and the [browser demo](https://veniameen.github.io/gotipe-node-render-example/),
+`![Company logo](logo.png)` also works. Keep `./` for older ZIPs.
+The script never opens a path from the note. Other image paths
 and remote image URLs passed to the resolver stop the export. Embedded data
 images are handled separately by the exporters. The PDF uses A4. Word may
 reflow the document. The DOCX table has editable cells without visible borders.

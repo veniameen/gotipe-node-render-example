@@ -4,10 +4,10 @@ import { test } from "node:test";
 import { logoHint, makePair } from "./export.mjs";
 import { checkPng, InputError, maxText, readText } from "./inputs.mjs";
 
-const example = "../markdown-to-pdf-docx/";
-const source = await readFile(example + "proposal.md", "utf8");
+const example = new URL("../markdown-to-pdf-docx/", import.meta.url);
+const source = await readFile(new URL("proposal.md", example), "utf8");
 const name = "gotipe-logo-64.webp";
-const logo = { name, bytes: await readFile(example + name) };
+const logo = { name, bytes: await readFile(new URL(name, example)) };
 
 test("only bounded, nonempty UTF-8 text enters the draft", () => {
   for (const bytes of [Buffer.of(0xff), Buffer.of(0), Buffer.from("   "), Buffer.from("é".repeat(maxText))]) {
@@ -41,5 +41,20 @@ test("produce a pair from either a note or an illustrated table", async () => {
     const { pdf, docx } = await makePair(input, selected);
     assert.equal(Buffer.from(pdf).subarray(0, 5).toString(), "%PDF-");
     assert.equal(Buffer.from(docx).subarray(0, 2).toString(), "PK");
+  }
+});
+
+test("the selected logo can use either local spelling and no other path", async () => {
+  for (const prefix of ["", "./"]) {
+    const { pdf, docx } = await makePair(`![Offer](${prefix}${name})`, logo);
+    assert.ok(Buffer.from(pdf).includes("/Subtype /Image"));
+    assert.ok(Buffer.from(docx).includes("word/media/image1.png"));
+  }
+  for (const src of [`../${name}`, `/${name}`, `sub/${name}`, `https://example.invalid/${name}`,
+    `${name}?q`, `${name}#mark`, `././${name}`, name.toUpperCase()]) {
+    await assert.rejects(makePair(`![Offer](${src})`, logo), InputError);
+  }
+  for (const selected of ["file:offer.png", "a/b.png", "a\\b.png", "../offer.png"]) {
+    await assert.rejects(makePair(`![Offer](${selected})`, { ...logo, name: selected }), InputError);
   }
 });

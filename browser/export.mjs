@@ -1,6 +1,7 @@
 import { createHeadlessEditor } from "@gotipe/core/server";
 import { parseMarkdown } from "@gotipe/markdown";
 import { exportToDocx, exportToPdf } from "@gotipe/export";
+import { matchesLogo } from "../markdown-to-pdf-docx/logo-reference.mjs";
 import { checkText, InputError } from "./inputs.mjs";
 
 export const logoHint =
@@ -16,7 +17,7 @@ export async function makePair(source, logo) {
     if (block.type === "image") images.push(block.attrs.src);
     if (block.children) stack.push(...block.children);
   }
-  if (images.length !== (logo ? 1 : 0) || (logo && images[0] !== "./" + logo.name)) {
+  if (images.length !== (logo ? 1 : 0) || (logo && !matchesLogo(images[0], logo.name))) {
     throw new InputError(logoHint);
   }
   const editor = await createHeadlessEditor({ extensions: [] });
@@ -25,7 +26,7 @@ export async function makePair(source, logo) {
     let used = false;
     const options = {
       async resolveImage(src) {
-        if (!logo || src !== "./" + logo.name) throw new InputError(logoHint);
+        if (!logo || !matchesLogo(src, logo.name)) throw new InputError(logoHint);
         used = true;
         return logo.bytes;
       },

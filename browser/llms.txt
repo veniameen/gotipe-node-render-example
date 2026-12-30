@@ -14,7 +14,7 @@
 
 The page loads fonts and a WebAssembly renderer. Once **Open file** is enabled, you can disconnect. The tab processes the text and logo locally. Save your changes separately before closing it.
 
-Open a trusted UTF-8 file up to 64 KiB or paste text. For one local logo, put `![Logo](./logo.png)` on its own line with blank lines around it. Choose **Add PNG logo** and select the matching PNG (up to 1 MiB and 2048 × 2048 pixels). Remote images are unavailable.
+Open a trusted UTF-8 file up to 64 KiB or paste text. For one local logo, put `![Logo](logo.png)` or `![Logo](./logo.png)` on its own line with blank lines around it. Choose **Add PNG logo** and select the matching PNG (up to 1 MiB and 2048 × 2048 pixels). Remote images are unavailable.
 
 ## Links
 

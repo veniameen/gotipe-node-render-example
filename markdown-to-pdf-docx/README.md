@@ -108,7 +108,8 @@ show EUR 250. If you don't need a logo, remove the image line and use the
 [plain Markdown command](#export-your-own-markdown-file) with the proposal path.
 
 The second argument selects the only external image file the script reads.
-Its filename must match the name after `./` exactly. Other paths and remote
+Match the filename exactly. Both `logo.png` and `./logo.png` work in the full
+project. Keep `./` for older ZIPs. Other paths and remote
 URLs passed to the image resolver stop the export. Embedded data images are
 handled separately. Keep your inputs and generated documents private.
 

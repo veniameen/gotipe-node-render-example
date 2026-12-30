@@ -1,12 +1,13 @@
 import { createHeadlessEditor } from "@gotipe/core/server";
 import { exportToDocx, exportToPdf } from "@gotipe/export";
 import { parseMarkdown } from "@gotipe/markdown";
+import { matchesLogo } from "./logo-reference.mjs";
 
 export class ProposalError extends Error {}
 
 function rejectImage() {
   throw new ProposalError(
-    "Put the logo on its own line. Use ./ followed by the exact logo filename.",
+    "Put the logo on its own line. Use the exact logo filename with or without ./ at the start.",
   );
 }
 
@@ -20,7 +21,7 @@ export async function exportProposal(source, name, bytes) {
     const options = {
       async resolveImage(/** @type {string} */ src) {
         // Only the command line selects a file. Never open a path from the document.
-        if (src !== `./${name}`) rejectImage();
+        if (!matchesLogo(src, name)) rejectImage();
         used = true;
         return bytes;
       },

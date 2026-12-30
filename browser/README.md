@@ -8,7 +8,8 @@ account or an API key.
 1. Choose **Load example** to try a proposal, or **Open file** to read a trusted
    UTF-8 note up to 64 KiB. You can also paste text.
 2. For your own logo, put `![Logo](./logo.png)` on a line by itself with blank lines
-   around it. Choose **Add PNG logo** and select that file. Match the filename exactly.
+   around it. A bare filename such as `![Logo](logo.png)` works too.
+   Choose **Add PNG logo** and select that file. Match the filename exactly.
    Use one PNG up to 1 MiB and 2048 × 2048 pixels. The bundled sample has its own WebP.
 3. Choose **Create both files**. Download and reopen both copies. Change a fee in
    Markdown and export a second pair. Check the fee in the new PDF and the Word

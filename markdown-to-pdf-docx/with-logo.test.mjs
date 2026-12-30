@@ -58,6 +58,9 @@ test("uses the chosen logo, leaves inputs intact and keeps previous exports", as
 for (const [label, source] of [
   ["missing logo reference", "No image here."],
   ["parent directory", "![Logo](../logo.webp)"],
+  ["folder", "![Logo](assets/logo.webp)"],
+  ["different case", "![Logo](LOGO.webp)"],
+  ["query", "![Logo](logo.webp?download)"],
   ["different name", "![Other](./private.webp)"],
   ["second image", "![Logo](./logo.webp)\n\n![Other](./private.webp)"],
   ["remote image", "![Logo](https://example.invalid/private.webp)"],
@@ -84,4 +87,15 @@ test("missing and unreadable image data create no files", async (t) => {
     assert.ok(!child.stderr.includes(cwd));
     assert.deepEqual(await outputs(), []);
   }
+});
+
+test("a bare name uses the selected image even with a decoy beside the note", async (t) => {
+  const note = "![Offer](logo.webp)\n\n# Estimate";
+  const { cwd, file, run, outputs } = await setup(t, note);
+  const child = run();
+  assert.equal(child.status, 0, child.stderr);
+  const [folder] = await outputs();
+  assert.ok((await readFile(join(cwd, folder, "document.pdf"))).includes("/Subtype /Image"));
+  assert.ok((await readFile(join(cwd, folder, "document.docx"))).includes("word/media/image1.png"));
+  assert.equal(await readFile(file, "utf8"), note);
 });
