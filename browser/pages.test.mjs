@@ -26,9 +26,24 @@ async function files(env) {
   return Object.fromEntries(output.map((file) => [file.fileName, file.source ?? file.code]));
 }
 
+function checkFeedbackLinks(html) {
+  const readme = readFileSync("../README.md", "utf8");
+  const form = readme.match(/https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+\/viewform/)?.[0];
+  assert.ok(form, "Missing public feedback URL in README");
+  const footer = html.match(/<footer>([\s\S]*?)<\/footer>/)?.[1];
+  assert.ok(footer, "Missing exporter footer");
+  const separate = 'target="_blank" rel="noopener noreferrer"';
+  assert.ok(footer.includes(`<a href="${form}" ${separate}>Answer one question (no sign-in)</a>`));
+  assert.equal(html.split("docs.google.com").length, 2, "Only the feedback link may reference Google Forms");
+  assert.ok(footer.includes(`<a href="https://github.com/veniameen/gotipe/issues/2" ${separate}>Reply on GitHub</a>`));
+  assert.ok(footer.includes("Public, omit files and names"));
+}
+
 test("the published head and its reference files stay out of portable builds", async () => {
   const local = await files({});
   const site = await files(pages);
+  checkFeedbackLinks(local["index.html"]);
+  checkFeedbackLinks(site["index.html"]);
   const html = site["index.html"];
   const url = "https://veniameen.github.io/gotipe-node-render-example/";
   assert.doesNotMatch(local["index.html"], /rel="canonical"|llms\.txt|preview\.png|og:|twitter:/);
