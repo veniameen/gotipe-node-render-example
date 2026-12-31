@@ -16,6 +16,8 @@ The page loads fonts and a WebAssembly renderer. Once **Open file** is enabled, 
 
 Open a trusted UTF-8 file up to 64 KiB or paste text. For one local logo, put `![Logo](logo.png)` or `![Logo](./logo.png)` on its own line with blank lines around it. Choose **Add PNG logo** and select the matching PNG (up to 1 MiB and 2048 × 2048 pixels). Remote images are unavailable.
 
+If a character is missing from the embedded PDF fonts, only **Download DOCX** appears. Open the Word document on a system with the required font and verify the text. The original Markdown stays intact. Any edit clears the previous download.
+
 ## Links
 
 - [Browser source and local setup](https://github.com/veniameen/gotipe-node-render-example/tree/main/browser)

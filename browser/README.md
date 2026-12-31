@@ -15,6 +15,11 @@ account or an API key.
    Markdown and export a second pair. Check the fee in the new PDF and the Word
    table. A change made in Word alone leaves the PDF untouched.
 
+If the PDF fonts cannot display a character, the page offers **Download DOCX**
+on its own. The Word file keeps the original text. Check the affected words in
+a viewer with a suitable font. You can export a PDF from that viewer. The
+browser demo never replaces a missing character to make the PDF succeed.
+
 The page keeps the draft in memory and makes local download links. Any edit or
 change of image clears both links. Save your changes outside the tab before you
 close it. The original file stays untouched. The example never follows file

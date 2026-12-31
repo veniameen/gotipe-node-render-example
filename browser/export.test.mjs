@@ -58,3 +58,24 @@ test("the selected logo can use either local spelling and no other path", async 
     await assert.rejects(makePair(`![Offer](${selected})`, { ...logo, name: selected }), InputError);
   }
 });
+
+test("a missing PDF glyph preserves the Word table and the next export can make both files", async () => {
+  const table = "| Task | Status |\n| --- | --- |\n| Backup | 失败 |\n";
+  const { pdf, docx } = await makePair(table);
+  assert.equal(pdf, null);
+  assert.ok(Buffer.from(docx).includes("word/document.xml"));
+  const next = await makePair(table.replace("失败", "Retry"));
+  assert.equal(Buffer.from(next.pdf).subarray(0, 5).toString(), "%PDF-");
+  assert.ok(Buffer.from(next.docx).includes("word/document.xml"));
+});
+
+test("Word still embeds the selected logo when a PDF font is missing", async () => {
+  const input = source + "\n\n東京\n";
+  const { pdf, docx } = await makePair(input, logo);
+  assert.equal(pdf, null);
+  assert.ok(Buffer.from(docx).includes("word/media/image1.png"));
+  await assert.rejects(makePair(input, { ...logo, name: "other.png" }), InputError);
+  await assert.rejects(makePair(input, { ...logo, bytes: Buffer.of(1, 2, 3) }), {
+    code: "IMAGE_ERROR",
+  });
+});

@@ -130,12 +130,20 @@ worker.onmessage = ({ data }) => {
   if (data.message) return report(data.message, true);
   const types = ["application/pdf", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
   [data.pdf, data.docx].forEach((bytes, index) => {
-    links[index].href = URL.createObjectURL(new Blob([bytes], { type: types[index] }));
+    links[index].hidden = bytes === null;
+    if (bytes !== null) {
+      links[index].href = URL.createObjectURL(new Blob([bytes], { type: types[index] }));
+    }
   });
   create.hidden = true;
   el("pair").hidden = false;
+  if (data.pdf === null) {
+    report("Word is ready. The PDF fonts lack a character in this draft. Download the DOCX and check it in Word.", true);
+    el("docx").focus({ preventScroll: true });
+    return;
+  }
   report("Ready. Download both files before changing the draft.");
-  links[0].focus({ preventScroll: true });
+  el("pdf").focus({ preventScroll: true });
 };
 
 create.onclick = () => {

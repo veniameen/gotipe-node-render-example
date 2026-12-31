@@ -1,6 +1,6 @@
 import { createHeadlessEditor } from "@gotipe/core/server";
 import { parseMarkdown } from "@gotipe/markdown";
-import { exportToDocx, exportToPdf } from "@gotipe/export";
+import { ExportError, exportToDocx, exportToPdf } from "@gotipe/export";
 import { matchesLogo } from "../markdown-to-pdf-docx/logo-reference.mjs";
 import { checkText, InputError } from "./inputs.mjs";
 
@@ -31,12 +31,20 @@ export async function makePair(source, logo) {
         return logo.bytes;
       },
     };
-    const pdf = await exportToPdf(editor, { ...options, pageSize: "a4" });
-    if (logo && !used) throw new InputError(logoHint);
-    used = false;
     const docx = await exportToDocx(editor, options);
     if (logo && !used) throw new InputError(logoHint);
-    return { pdf, docx };
+    used = false;
+    try {
+      const pdf = await exportToPdf(editor, { ...options, pageSize: "a4" });
+      if (logo && !used) throw new InputError(logoHint);
+      return { pdf, docx };
+    } catch (error) {
+      // Word stores Unicode text. The PDF renderer requires embedded glyphs.
+      if (error instanceof ExportError && error.code === "FONT_NOT_FOUND") {
+        return { pdf: null, docx };
+      }
+      throw error;
+    }
   } finally {
     editor.destroy();
   }
