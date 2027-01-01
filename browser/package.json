@@ -4,7 +4,8 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "test": "node --test export.test.mjs pages.test.mjs",
+    "test": "node --test export.test.mjs pages.test.mjs table-check/check.test.mjs",
+    "build:table": "node table-check/build.mjs",
     "build": "node build.mjs",
     "preview": "vite preview --host 127.0.0.1"
   },

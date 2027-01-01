@@ -18,6 +18,12 @@ Open a trusted UTF-8 file up to 64 KiB or paste text. For one local logo, put `!
 
 If a character is missing from the embedded PDF fonts, only **Download DOCX** appears. Open the Word document on a system with the required font and verify the text. The original Markdown stays intact. Any edit clears the previous download.
 
+## Check Markdown table spacing offline
+
+- [Node.js 24 table check](https://veniameen.github.io/gotipe-node-render-example/gotipe-table-check.zip) · [SHA-256](https://veniameen.github.io/gotipe-node-render-example/gotipe-table-check.zip.sha256) · [Source and usage](https://github.com/veniameen/gotipe-node-render-example/tree/main/browser/table-check)
+- From the extracted folder, run `node table-check.mjs fees.md 2 1 2`. A one-digit change on line 14 affects lines 12 through 15. Exit 1 flags the extra changes. Table 1 changes only the test digit and returns 0. Exit 2 means no usable result.
+- With permission, substitute a trusted local UTF-8 .md file up to 64 KiB. Choose the top-level table, data row and column from 1. The selected cell must contain plain digits. Recheck the position after any intervening edits. The command tests a copy in memory and prints line numbers. Never upload private documents.
+
 ## Links
 
 - [Browser source and local setup](https://github.com/veniameen/gotipe-node-render-example/tree/main/browser)

@@ -82,3 +82,13 @@ test("the published head and its reference files stay out of portable builds", a
   assert.deepEqual(Object.keys(site).sort(), Object.keys(local).sort());
   for (const path of Object.keys(site)) assert.deepEqual(site[path], local[path], path);
 });
+
+test("the public project and agent guide both point to the offline archive", () => {
+  const base = "https://veniameen.github.io/gotipe-node-render-example/gotipe-table-check.zip";
+  for (const path of ["../README.md", "llms.txt"]) {
+    const guide = readFileSync(path, "utf8");
+    for (const link of [base, base + ".sha256"]) assert.ok(guide.includes("(" + link + ")"));
+    assert.ok(guide.includes("node table-check.mjs fees.md 2 1 2"));
+  }
+  assert.ok(readFileSync("../.github/workflows/browser.yml", "utf8").includes("run: npm run build:table"));
+});

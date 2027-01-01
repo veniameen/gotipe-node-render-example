@@ -23,6 +23,7 @@ commercial use. For Node.js, start with the input you have.
 | Input | Output | Start here |
 | --- | --- | --- |
 | Saved GoTipe JSON | HTML and plain text | [Run the file renderer](#run) |
+| A price in your Markdown table | Find out which lines a one-digit change would touch | [Check a saved file offline](#check-table-spacing-before-saving) |
 | Two Markdown tables | A one-byte price change and five reopen checks | [Try the table edit](#edit-the-second-markdown-table) or [watch the 12-second replay](media/second-table.mp4) |
 | A Markdown handout in GitHub Actions | One PDF and one editable Word file per run | [Try the workflow](#export-markdown-to-pdf-and-docx-with-github-actions) or open the [PDF](media/handout.pdf) and [DOCX](media/handout.docx) |
 | Long code in Markdown | A PDF with one code block across two pages | [Open the PDF](media/long-code.pdf) or [check the page break](#long-code-blocks-in-markdown-to-pdf-export) |
@@ -124,6 +125,42 @@ missing argument each exited with code 1 and empty stdout.
 This small fixture does not test custom renderers, database integration, a UI,
 all document types or a general HTML sanitizer. It renders GoTipe JSON; it does
 not import HTML or preserve the original bytes of a Markdown source file.
+
+## Check table spacing before saving
+
+Changing one digit in a fee can reformat the whole Markdown table. To check a
+saved file locally, [download the table check](https://veniameen.github.io/gotipe-node-render-example/gotipe-table-check.zip)
+([SHA-256](https://veniameen.github.io/gotipe-node-render-example/gotipe-table-check.zip.sha256)).
+Extract it and open the extracted folder in a terminal. You need Node.js 24.
+Run the commands separately.
+
+```sh
+node table-check.mjs fees.md 1 1 2
+node table-check.mjs fees.md 2 1 2
+```
+
+Both tables have a fee of 240. The first command changes only line 7.
+The second probes line 14. The extra spaces and the separator change too.
+
+```text
+Selected line: 14
+Changed lines: 12, 13, 14, 15
+Review the extra changes before saving.
+```
+
+The second command exits with 1 to flag the extra changes. Try a trusted
+local Markdown file up to 64 KiB with a cell containing only digits.
+
+```sh
+node table-check.mjs "../my draft.md" 1 1 2
+```
+
+The numbers select the first top-level table, first data row and second
+column. Pick them again if the rows move. This test changes one digit in
+memory, checks the bytes, reopens the copy and saves again. It writes no files
+and prints no document text. [How the check works](browser/table-check/)
+· [Source](browser/table-check/check.mjs). This command uses GoTipe core
+0.1.7 and Markdown 0.1.4 from the browser lockfile. AI assisted with the example.
 
 ## Edit the second Markdown table
 

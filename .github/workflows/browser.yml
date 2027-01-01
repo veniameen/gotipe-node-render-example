@@ -41,6 +41,8 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: npm run build
+      - name: Package and replay the offline table check
+        run: npm run build:table
       - name: Check bundled notices and renderer
         run: |
           test -s dist/index.html
